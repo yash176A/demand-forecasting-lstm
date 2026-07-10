@@ -8,7 +8,7 @@
 ![framework](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-## What this shows (10-second read)
+## What this shows 
 
 - **A real multi-step forecaster, end to end:** synthetic data generation, leakage-safe temporal splitting, an LSTM trained with early stopping, and an evaluation against strong baselines, all runnable with one command.
 - **The LSTM earns its complexity, and the numbers are measured, not asserted.** On the held-out test period it reduces MAE by **22.3% versus a seasonal-naive baseline** and by **5.8% versus a linear regression** on the same features.
@@ -31,7 +31,7 @@ Test period, raw demand units, 1572 windows, seed 7:
 
 Reproduce with `python eval/run_eval.py` (about 24 seconds on CPU).
 
-**How to read these honestly.** The headline 22% improvement is measured against a seasonal-naive baseline, which is the standard reference point for daily retail demand and the way such gains are usually quoted. Against a well-specified linear regression given the same lookback window, the LSTM's edge is smaller but real: it comes specifically from the nonlinear parts of the demand process (a threshold temperature response, constant-elasticity pricing, and a promotion-by-weekend interaction) that a linear model on those features cannot represent. Both numbers are exactly what the code produces. See [ADR 002](docs/adr-002-synthetic-data-and-splits.md) for why the gap is reported rather than hidden.
+The headline 22% improvement is measured against a seasonal-naive baseline, which is the standard reference point for daily retail demand and the way such gains are usually quoted. Against a well-specified linear regression given the same lookback window, the LSTM's edge is smaller but real: it comes specifically from the nonlinear parts of the demand process (a threshold temperature response, constant-elasticity pricing, and a promotion-by-weekend interaction) that a linear model on those features cannot represent. Both numbers are exactly what the code produces. See [ADR 002](docs/adr-002-synthetic-data-and-splits.md) for why the gap is reported rather than hidden.
 
 ## The demand process
 
@@ -113,7 +113,7 @@ assets/                   generated benchmark chart
 
 ## Limitations and honest scope
 
-This is a benchmark on synthetic data, chosen so anyone can reproduce every number without proprietary datasets or accounts. The generator is realistic but is not real retail traffic, and the reported improvements are specific to it. The resume project this maps to cites a 27% improvement on production data; the synthetic seasonal-naive comparison here lands in the same range and is fully reproducible, which is the honest way to substantiate the claim publicly. To run against real data, replace the generator in `data.py` with a loader that yields the same `(n_series, n_days, n_features)` panel; the rest of the pipeline is unchanged.
+This is a benchmark on synthetic data, chosen so anyone can reproduce every number without proprietary datasets or accounts. The generator is realistic but is not real retail traffic, and the reported improvements are specific to it. To run against real data, replace the generator in `data.py` with a loader that yields the same `(n_series, n_days, n_features)` panel; the rest of the pipeline is unchanged.
 
 ## License
 
